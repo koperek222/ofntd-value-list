@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OFNTD - 💎 Limited</title>
+    <style>
+        :root { --category-color: #f97316; }
+        body { background:#050505; color:#fff; font-family:Consolas,'Courier New',monospace; padding:30px; margin:0; }
+        .header-container { border-bottom:2px solid #222; padding-bottom:18px; margin-bottom:30px; }
+        .back-btn { display:inline-block; color:var(--category-color); text-decoration:none; font-weight:bold; font-size:14px; margin-bottom:10px; }
+        .back-btn:hover { text-decoration:underline; }
+        h1 { color:var(--category-color); font-size:24px; margin:0; text-transform:uppercase; letter-spacing:2px; }
+        #searchBar { display:block; margin-top:15px; width:100%; max-width:400px; padding:12px 20px; background:#0b0b0b; border:1px solid #333; border-radius:8px; color:#fff; font:inherit; font-size:14px; box-sizing:border-box; outline:none; }
+        .grid-container { display:flex; flex-wrap:wrap; gap:20px; max-width:1400px; margin:0 auto; justify-content:center; }
+        .char-card { background:#0b0b0b; border-radius:12px; padding:20px; display:flex; flex-direction:column; width:280px; box-sizing:border-box; }
+        .border-normal { border:2px solid var(--category-color); box-shadow:0 0 10px color-mix(in srgb, var(--category-color) 25%, transparent); }
+        .border-shiny { border:2px solid transparent; background:linear-gradient(#0b0b0b,#0b0b0b) padding-box,linear-gradient(90deg,#ff0000,#ff7f00,#ffff00,#00ff00,#0000ff,#4b0082,#8b00ff,#ff0000) border-box; background-size:200% 100%; animation:rainbowMove 3s linear infinite; }
+        .card-header { display:flex; align-items:center; gap:15px; margin-bottom:20px; }
+        .char-avatar { width:64px; height:64px; border-radius:8px; background:#151515; display:flex; align-items:center; justify-content:center; border:1px solid #333; flex-shrink:0; color:var(--category-color); font-weight:bold; }
+        .name-normal, .stat-normal { color:var(--category-color); font-weight:bold; }
+        .name-normal, .name-shiny { font-size:16px; }
+        .name-shiny, .stat-shiny, .label-shiny { font-weight:bold; background:linear-gradient(90deg,#ff0000,#ff7f00,#ffff00,#00ff00,#0000ff,#4b0082,#8b00ff,#ff0000); background-size:200% auto; -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation:rainbowMove 3s linear infinite; }
+        .stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
+        .stat-box { display:flex; flex-direction:column; }
+        .stat-label { font-size:11px; color:#666; text-transform:uppercase; margin-bottom:4px; letter-spacing:1px; }
+        .stat-value { font-size:14px; font-weight:bold; }
+        .status-stable { color:#38bdf8; }
+        .status-rising { color:#4ade80; }
+        .status-unstable { color:#f59e0b; }
+        .status-na { color:#666; }
+        @keyframes rainbowMove { 0% { background-position:0% center; } 100% { background-position:200% center; } }
+    </style>
+</head>
+<body>
+    <div class="header-container">
+        <a href="index.html" class="back-btn">← Back to main menu</a>
+        <h1>💎 Limited</h1>
+        <input type="text" id="searchBar" placeholder="Search for a character...">
+    </div>
+    <div class="grid-container" id="categoryGrid"></div>
+    <script>
+                const entries = [
+            { name: 'Hallow', normal: { value: '100k+', status: 'Slowly Rising', demand: '9.5/10' }, shiny: { value: '0/C', status: 'N/A', demand: '10/10' } }
+        ];
+        const grid = document.getElementById('categoryGrid');
+        const searchBar = document.getElementById('searchBar');
+        function statusClass(status) {
+            if (status === 'N/A') return 'status-na';
+            if (status.includes('Rising')) return 'status-rising';
+            if (status.includes('Dropping') || status === 'Unstable') return 'status-unstable';
+            return 'status-stable';
+        }
+        function createCard(entry, form) {
+            if (!entry[form]) return '';
+            const shiny = form === 'shiny';
+            const data = entry[form];
+            const name = shiny ? `Shiny ${entry.name}` : entry.name;
+            const initials = entry.name.split(/\s+/).map(part => part[0]).join('').slice(0, 3);
+            const cardClass = shiny ? 'border-shiny' : 'border-normal';
+            const nameClass = shiny ? 'name-shiny' : 'name-normal';
+            const statClass = shiny ? 'stat-shiny' : 'stat-normal';
+            const labelClass = shiny ? 'label-shiny' : '';
+            return `<div class="char-card ${cardClass}"><div class="card-header"><div class="char-avatar">${initials}</div><div class="${nameClass}">${name}</div></div><div class="stats-grid"><div class="stat-box"><span class="stat-label ${labelClass}">Value</span><span class="stat-value ${statClass}">${data.value}</span></div><div class="stat-box"><span class="stat-label ${labelClass}">Demand</span><span class="stat-value ${statClass}">${data.demand}</span></div><div class="stat-box"><span class="stat-label">Status</span><span class="stat-value ${statusClass(data.status)}">${data.status}</span></div></div></div>`;
+        }
+        function renderCategory(filter = '') {
+            grid.innerHTML = entries.filter(entry => entry.name.toLowerCase().includes(filter)).map(entry => createCard(entry, 'normal') + createCard(entry, 'shiny')).join('');
+        }
+        searchBar.addEventListener('input', event => renderCategory(event.target.value.toLowerCase().trim()));
+        renderCategory();
+    </script>
+</body>
+</html>
