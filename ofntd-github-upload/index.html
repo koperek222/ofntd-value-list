@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>OFNTD Value List - Home</title>
+    <style>
+        body {
+            background-color: #1e1e1e;
+            color: #ffffff;
+            font-family: 'Consolas', 'Courier New', monospace;
+            padding: 40px;
+            text-align: center;
+        }
+        h1 {
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+        .menu-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        /* Wspólny styl dla wszystkich przycisków */
+        .menu-btn {
+            text-decoration: none;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.2s;
+            background-color: #2d2d2d;
+        }
+
+        /* ---------------- KOlORY DLA NIGHTMARE ---------------- */
+        /* Normalny stan, odwiedzony (:visited) oraz aktywny (:active) mają ten sam fioletowy kolor */
+        .btn-nightmare, .btn-nightmare:visited, .btn-nightmare:active {
+            color: #a855f7;
+            border: 2px solid #a855f7;
+        }
+        .btn-nightmare:hover {
+            background-color: #a855f7;
+            color: #1e1e1e;
+        }
+
+        /* ---------------- KOLORY DLA SECRET ---------------- */
+        /* Normalny stan, odwiedzony (:visited) oraz aktywny (:active) mają ten sam czerwony kolor */
+        .btn-secret, .btn-secret:visited, .btn-secret:active {
+            color: #ef4444;
+            border: 2px solid #ef4444;
+        }
+        .btn-secret:hover {
+            background-color: #ef4444;
+            color: #1e1e1e;
+        }
+
+        .btn-evos, .btn-evos:visited, .btn-evos:active {
+            color: #4ade80;
+            border: 2px solid #4ade80;
+        }
+        .btn-evos:hover {
+            background-color: #4ade80;
+            color: #1e1e1e;
+        }
+        .btn-apex, .btn-apex:visited, .btn-apex:active { color:#ec4899; border:2px solid #ec4899; }
+        .btn-apex:hover { background:#ec4899; color:#1e1e1e; }
+        .btn-limited, .btn-limited:visited, .btn-limited:active { color:#f97316; border:2px solid #f97316; }
+        .btn-limited:hover { background:#f97316; color:#1e1e1e; }
+        .btn-forgotten, .btn-forgotten:visited, .btn-forgotten:active { color:#a78bfa; border:2px solid #a78bfa; }
+        .btn-forgotten:hover { background:#a78bfa; color:#1e1e1e; }
+        /* ---------------- KOLORY DLA GAMEPASSES ---------------- */
+        /* Normalny stan, odwiedzony (:visited) oraz aktywny (:active) mają ten sam żółty kolor */
+        .btn-gamepasses, .btn-gamepasses:visited, .btn-gamepasses:active {
+            color: #eab308;
+            border: 2px solid #eab308;
+        }
+        .btn-gamepasses:hover {
+            background-color: #eab308;
+            color: #1e1e1e;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Official Value List for OFNTD</h1>
+    <p>Select a category to view the value list</p>
+
+    <div class="menu-container">
+        <a href="apex.html" class="menu-btn btn-apex">⭐ Apex</a>
+        <a href="forgotten.html" class="menu-btn btn-forgotten">🌙 Forgotten</a>
+        <a href="limited.html" class="menu-btn btn-limited">💎 Limited</a>
+        <a href="evos.html" class="menu-btn btn-evos">⚙️ Evos</a>
+        <a href="nightmare.html" class="menu-btn btn-nightmare">💀 Nightmare Units</a>
+        <a href="secret.html" class="menu-btn btn-secret">🔮 Secret Units</a>
+        <a href="gamepasses.html" class="menu-btn btn-gamepasses">🎟️ Gamepasses</a>
+        <div class="header-container">
+
+    </div>
+
+    </div>
+
+</body>
+</html>
